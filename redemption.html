@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e9e5">
+  <title>Your Response</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="response-page">
+  <main class="form-shell">
+    <a class="back-link" href="index.html">← Back to invitation</a>
+    <header class="form-heading">
+      <p class="eyebrow">02 / YOUR RESPONSE</p>
+      <h1>Let's find<br><em>a time.</em></h1>
+      <p>Choose the response that feels right. If you're interested, select a date and as many time ranges as you'd like.</p>
+    </header>
+
+    <form id="inviteForm" class="invite-form">
+      <fieldset>
+        <legend>What's your answer?</legend>
+        <div class="status-options">
+          <label class="status-option"><input type="radio" name="status" value="Accepted" required><span><b>Yes!</b><small>I'd love to</small></span></label>
+          <label class="status-option"><input type="radio" name="status" value="Maybe"><span><b>Maybe</b><small>Let's work it out</small></span></label>
+          <label class="status-option"><input type="radio" name="status" value="Declined"><span><b>Not this time</b><small>Thanks for asking</small></span></label>
+        </div>
+      </fieldset>
+
+      <div id="timingFields">
+        <div class="field">
+          <label for="preferredDate">Preferred date</label>
+          <input type="date" id="preferredDate" name="preferredDate">
+        </div>
+
+        <fieldset class="time-fieldset">
+          <legend>Which times could work?</legend>
+          <p class="field-hint">Select more than one if you're flexible.</p>
+          <div class="time-options">
+            <label><input type="checkbox" name="timeRanges" value="10:00 AM – 12:00 PM"><span>10 AM – 12 PM</span></label>
+            <label><input type="checkbox" name="timeRanges" value="12:00 PM – 2:00 PM"><span>12 PM – 2 PM</span></label>
+            <label><input type="checkbox" name="timeRanges" value="2:00 PM – 4:00 PM"><span>2 PM – 4 PM</span></label>
+            <label><input type="checkbox" name="timeRanges" value="4:00 PM – 6:00 PM"><span>4 PM – 6 PM</span></label>
+            <label><input type="checkbox" name="timeRanges" value="6:00 PM – 8:00 PM"><span>6 PM – 8 PM</span></label>
+            <label><input type="checkbox" name="timeRanges" value="8:00 PM – 10:00 PM"><span>8 PM – 10 PM</span></label>
+          </div>
+          <div class="custom-time">
+            <label for="customTime">Or suggest another time range</label>
+            <input type="text" id="customTime" name="customTime" placeholder="e.g. 11:30 AM – 1:30 PM">
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="field">
+        <label for="message">A note (optional)</label>
+        <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Anything you'd like me to know…"></textarea>
+      </div>
+
+      <button class="primary-button submit-button" type="submit">Send my response <span>→</span></button>
+      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      <p class="privacy-note">Your response is sent privately to the organiser for planning.</p>
+    </form>
+  </main>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
