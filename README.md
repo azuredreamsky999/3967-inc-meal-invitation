@@ -5,7 +5,7 @@ A two-page invitation site for GitHub Pages, with Google Apps Script + Google Sh
 ## The flow
 
 1. **`index.html` — the unavoidable scroll.** An "unclaimed meal" notice from the CEO of 3967 Inc. Every section must sit mid-screen for about 0.7s before the **Claim my meal** button unlocks, so it can't be skipped by jumping to the bottom. A popup greets the visitor on arrival; its ✕ button runs away from the cursor (or finger) for 6 tries, then gives up. **Show me** always closes it.
-2. **`redemption.html` — the input form.** Status, email, date, time ranges and an optional note. Opening it directly redirects to page 1 until the scroll has been completed once (remembered in `localStorage`).
+2. **`redemption.html` — the input form.** Status, email, date, time ranges and an optional note. The **Not this time** option dodges the cursor/finger indefinitely (it ignores pointer clicks so it never blocks other fields; keyboard users can still Tab to it, and Akito offers a plain "just tell me directly" line every few dodges). Opening it directly redirects to page 1 until the scroll has been completed once (remembered in `localStorage`).
 
 ## Theme
 

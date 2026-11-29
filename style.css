@@ -180,3 +180,12 @@ input::placeholder, textarea::placeholder { color: #a79fb2; }
 .primary-button { border: 0; border-image: none; border-radius: 14px; background: var(--trio) bottom / 100% 4px no-repeat, var(--ink); }
 .primary-button:hover { background: var(--trio) bottom / 100% 4px no-repeat, #443b5c; }
 .submit-button { min-height: 52px; }
+
+/* ===== Spacing before "Which times could work?" ===== */
+.time-fieldset { margin-top: 20px; padding: 28px 22px 22px; }
+.time-fieldset legend { float: left; width: 100%; padding: 0; margin: 0 0 8px; }  /* legend sits inside the padding, not on the border */
+.time-fieldset legend + .field-hint { clear: both; }
+
+/* ===== "Not this time" runs away ===== */
+.status-option.running { position: relative; z-index: 30; pointer-events: none; transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
+.no-msg { min-height: 18px; margin: 12px 0 0; font-size: 12px; }

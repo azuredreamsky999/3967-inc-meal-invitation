@@ -26,6 +26,42 @@
   statusInputs.forEach(i => i.addEventListener("change", sync));
   sync();
 
+  /* "Not this time" runs from the cursor with no limit. It ignores pointer clicks while
+     running, so it never blocks other fields; keyboard users can still Tab to it and pick it. */
+  const noInput = statusInputs.find(i => i.value === "Declined"), noCard = noInput.closest("label"), noMsg = $("noMsg");
+  const lines = [["Akito", "Hey! Why am I the one running?!"], ["Ena", "Akito, stop moving!"], ["Mizuki", "Ehehe~ catch me if you can ♪"], ["Akito", "Tch. It's the CEO's rules, not mine."], ["Ena", "This is why we can't have nice things!"]];
+  const honest = ["Akito", "...If you really mean no, just tell me directly. No hard feelings."];
+  let tx = 0, ty = 0, runs = 0, lastRun = 0;
+
+  function runAway(px, py) {
+    const now = Date.now();
+    if (now - lastRun < 250) return;
+    lastRun = now;
+    const r = noCard.getBoundingClientRect();
+    let x, y, n = 0;
+    do {
+      x = r.width / 2 + 8 + Math.random() * (innerWidth - r.width - 16);
+      y = r.height / 2 + 8 + Math.random() * (innerHeight - r.height - 16);
+    } while (Math.hypot(x - px, y - py) < 200 && ++n < 25);
+    tx += x - (r.left + r.width / 2); ty += y - (r.top + r.height / 2);
+    noCard.classList.add("running");
+    noCard.style.transform = `translate(${tx}px, ${ty}px)`;
+    runs++;
+    const [who, text] = runs % 6 === 0 ? honest : lines[runs % lines.length];   // constants only
+    noMsg.innerHTML = `<b class="${who.toLowerCase()}-t">${who}:</b> ${text}`;
+  }
+  const nearNo = e => {
+    if (noInput.checked) return;
+    const r = noCard.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    if (Math.hypot(dx, dy) < 60) runAway(e.clientX, e.clientY);
+  };
+  document.addEventListener("pointermove", nearNo);
+  document.addEventListener("pointerdown", nearNo);
+  statusInputs.forEach(i => i.addEventListener("change", () => {   // picked via keyboard: settle back in place
+    if (noInput.checked) { tx = ty = 0; noCard.style.transform = ""; noCard.classList.remove("running"); noMsg.textContent = ""; }
+  }));
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const url = window.INVITE_CONFIG?.SCRIPT_URL;
