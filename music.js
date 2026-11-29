@@ -1,34 +1,35 @@
 (() => {
-  // Background music with a floating on/off pill. Starts only after a deliberate tap
-  // ("Show me" on page 1, or the pill itself) and carries over to page 2 if left on.
-  //  - MUSIC_FILES in config.js set: plays those files (only use audio you have the rights to).
-  //  - Otherwise: a built-in, original synthesized J-pop style loop (no audio files, no copyright issues).
+  // Background music with a floating on/off pill. Each page has its own list (MUSIC.page1 / MUSIC.page2
+  // in config.js). An empty list uses a built-in, original synthesized loop with a different mood per page.
+  // Music starts only after a deliberate tap ("Show me" on page 1, or the pill) and stays on/off across pages.
   const KEY = "3967_bgm";
   const get = k => { try { return sessionStorage.getItem(k); } catch { return null; } };
   const put = (k, v) => { try { sessionStorage.setItem(k, v); } catch {} };
-  const files = window.INVITE_CONFIG?.MUSIC_FILES || [];
+  const PAGE = document.body.classList.contains("response-page") ? "page2" : "page1";
+  const files = window.INVITE_CONFIG?.MUSIC?.[PAGE] || [];
 
   function fileEngine() {
-    let i = (+get("3967_bgm_i") || 0) % files.length;
-    const a = new Audio(files[i]);
-    const t0 = +get("3967_bgm_t") || 0;
+    let i = 0;
+    const a = new Audio(files[0]);
     a.volume = 0.5; a.loop = files.length === 1;
-    a.addEventListener("loadedmetadata", () => { if (t0 < a.duration) a.currentTime = t0; }, { once: true });
     a.addEventListener("ended", () => { i = (i + 1) % files.length; a.src = files[i]; a.play(); });
-    addEventListener("pagehide", () => { put("3967_bgm_i", i); put("3967_bgm_t", a.currentTime); });
     return { start: () => a.play().then(() => true, () => false), stop: () => a.pause() };
   }
 
-  function synthEngine() {
-    const BPM = 108, beat = 60 / BPM;
-    const CH = [[53, 57, 60, 64], [55, 59, 62, 67], [52, 55, 59, 62], [57, 60, 64, 67]]; // Fmaj7, G, Em7, Am7
-    const BASS = [41, 43, 40, 45];
-    const hz = m => 440 * 2 ** ((m - 69) / 12);
+  // Original loops: page 1 is bright and bouncy, page 2 is slower and calmer.
+  const MOODS = {
+    page1: { bpm: 108, ch: [[53, 57, 60, 64], [55, 59, 62, 67], [52, 55, 59, 62], [57, 60, 64, 67]], bass: [41, 43, 40, 45], arp: [0, 1, 2, 3, 2, 1, 2, 3], step: 0.5, wave: "triangle", vol: 0.045 },
+    page2: { bpm: 90, ch: [[55, 59, 60, 64], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 64]], bass: [48, 45, 41, 43], arp: [0, 2, 1, 3], step: 1, wave: "sine", vol: 0.06 }
+  };
+
+  function synthEngine(m) {
+    const beat = 60 / m.bpm;
+    const hz = n => 440 * 2 ** ((n - 69) / 12);
     let ctx, master, timer, stopT, next = 0, bar = 0;
 
-    const tone = (type, m, t, dur, vol, atk) => {
+    const tone = (type, n, t, dur, vol, atk) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.value = hz(m);
+      o.type = type; o.frequency.value = hz(n);
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(vol, t + atk);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -36,11 +37,11 @@
     };
     function schedule() {
       while (next < ctx.currentTime + 0.8) {
-        const ch = CH[bar % 4], b = BASS[bar % 4];
-        ch.forEach(m => tone("sine", m, next, beat * 4, 0.03, 0.6));                 // soft pad
-        tone("triangle", b, next, beat * 3, 0.1, 0.02);                              // bass
-        tone("triangle", b, next + beat * 2.5, beat * 1.2, 0.07, 0.02);              // bass push
-        [0, 1, 2, 3, 2, 1, 2, 3].forEach((k, i) => tone("triangle", ch[k] + 12, next + i * beat / 2, beat * 0.8, 0.045, 0.005)); // arpeggio
+        const ch = m.ch[bar % 4], b = m.bass[bar % 4];
+        ch.forEach(n => tone("sine", n, next, beat * 4, 0.03, 0.6));                  // soft pad
+        tone("triangle", b, next, beat * 3, 0.1, 0.02);                               // bass
+        tone("triangle", b, next + beat * 2.5, beat * 1.2, 0.07, 0.02);               // bass push
+        m.arp.forEach((k, i) => tone(m.wave, ch[k] + 12, next + i * beat * m.step, beat * m.step * 1.6, m.vol, 0.005)); // arpeggio
         next += beat * 4; bar++;
       }
     }
@@ -69,7 +70,7 @@
     };
   }
 
-  const engine = files.length ? fileEngine() : synthEngine();
+  const engine = files.length ? fileEngine() : synthEngine(MOODS[PAGE]);
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "bgm";
   document.body.appendChild(btn);
