@@ -2,28 +2,45 @@
   const $ = id => document.getElementById(id);
   const UNLOCK_KEY = "3967_unlocked", POPUP_KEY = "3967_popup";
 
-  /* ---- Unavoidable scroll: every section must sit mid-screen for 0.7s ---- */
+  /* ---- Unavoidable scroll: each section needs ~0.7s of real screen time (cumulative) ---- */
   const steps = [...document.querySelectorAll("[data-step]")];
   const bar = $("progress"), cta = $("claimBtn"), label = $("claimLabel");
-  const seen = new Set();
+  const NEED = 700, TICK = 100;
+  const dwell = new Map(steps.map(s => [s, 0]));
+  let nudged = false;
 
-  function update() {
-    const pct = Math.round(seen.size / steps.length * 100);
-    bar.style.width = pct + "%";
-    if (seen.size < steps.length) { label.textContent = `Keep reading to unlock · ${pct}%`; return; }
+  const onScreen = el => {
+    const r = el.getBoundingClientRect();
+    const visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return visible >= Math.min(r.height * 0.6, innerHeight * 0.4);
+  };
+  const atBottom = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+
+  function unlock() {
+    bar.style.width = "100%";
     cta.classList.remove("locked");
     cta.removeAttribute("aria-disabled");
     label.textContent = "Claim my meal →";
     try { localStorage.setItem(UNLOCK_KEY, "1"); } catch {}
   }
 
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    clearTimeout(e.target._t);
-    if (e.isIntersecting) e.target._t = setTimeout(() => { seen.add(e.target); update(); }, 700);
-  }), { rootMargin: "-50% 0px -50% 0px" }); // fires while a section crosses mid-screen
-  steps.forEach(s => io.observe(s));
+  const timer = setInterval(() => {
+    if (!document.hidden && $("popup").hidden) {
+      steps.forEach(s => { if (dwell.get(s) < NEED && onScreen(s)) dwell.set(s, dwell.get(s) + TICK); });
+    }
+    const left = steps.filter(s => dwell.get(s) < NEED);
+    if (!left.length) { clearInterval(timer); return unlock(); }
+
+    bar.style.width = Math.round((steps.length - left.length) / steps.length * 100) + "%";
+    if (atBottom()) {                                   // reached the end but skipped something
+      label.textContent = "You skipped a bit. Scroll back up ↑";
+      if (!nudged) { nudged = true; left[0].scrollIntoView({ behavior: "smooth", block: "center" }); }
+    } else {
+      nudged = false;
+      label.textContent = `Keep reading to unlock · ${Math.round((steps.length - left.length) / steps.length * 100)}%`;
+    }
+  }, TICK);
   cta.addEventListener("click", e => { if (cta.classList.contains("locked")) e.preventDefault(); });
-  update();
 
   /* ---- Popup with a shy close button that runs from the cursor ---- */
   const pop = $("popup"), shy = $("shyClose"), toast = $("toast");
