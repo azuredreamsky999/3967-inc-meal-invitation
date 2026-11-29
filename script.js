@@ -2,84 +2,62 @@
   const form = document.getElementById("inviteForm");
   if (!form) return;
 
+  // Page 2 opens only after the scroll on page 1 (fails open if storage is blocked).
+  try { if (!localStorage.getItem("3967_unlocked")) { location.replace("index.html"); return; } } catch {}
+
+  const $ = id => document.getElementById(id);
   const statusInputs = [...form.querySelectorAll('input[name="status"]')];
-  const timingFields = document.getElementById("timingFields");
-  const dateInput = document.getElementById("preferredDate");
-  const statusMessage = document.getElementById("formStatus");
-  const submitButton = form.querySelector('button[type="submit"]');
+  const timing = $("timingFields"), dateInput = $("preferredDate"), email = $("email");
+  const msg = $("formStatus"), btn = form.querySelector('button[type="submit"]');
+  const BTN = 'Claim my meal <span>→</span>';
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const current = () => statusInputs.find(i => i.checked)?.value;
+  const say = (text, kind = "") => { msg.textContent = text; msg.className = "form-status " + kind; };
 
-  // Prevent selecting a date in the past.
-  if (dateInput) {
-    const today = new Date();
-    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-      .toISOString().slice(0, 10);
-    dateInput.min = localDate;
+  const t = new Date();   // no dates in the past
+  dateInput.min = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  function sync() {
+    const attending = current() !== "Declined";
+    timing.hidden = !attending;
+    dateInput.required = attending;
+    email.required = attending;
   }
+  statusInputs.forEach(i => i.addEventListener("change", sync));
+  sync();
 
-  function updateTimingVisibility() {
-    const selected = statusInputs.find(input => input.checked)?.value;
-    const showTiming = selected !== "Declined";
-    timingFields.hidden = !showTiming;
-    if (dateInput) dateInput.required = showTiming;
-  }
-  statusInputs.forEach(input => input.addEventListener("change", updateTimingVisibility));
-  updateTimingVisibility();
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const url = window.INVITE_CONFIG?.SCRIPT_URL;
+    if (!url || url.includes("PASTE_YOUR_")) return say("The form isn't connected yet. Please ask the organiser to finish the setup.", "error");
+    if (form.website.value) return;                       // honeypot: bots fill hidden fields
 
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    statusMessage.textContent = "";
-    const scriptUrl = window.INVITE_CONFIG?.SCRIPT_URL;
+    const status = current(), attending = status !== "Declined", mail = email.value.trim();
+    if (attending && !dateInput.value) { dateInput.focus(); return say("Please choose a preferred date.", "error"); }
+    if ((attending && !mail) || (mail && !EMAIL_RE.test(mail))) { email.focus(); return say("Please enter a valid email so we can confirm your meal.", "error"); }
 
-    if (!scriptUrl || scriptUrl.includes("PASTE_YOUR_")) {
-      statusMessage.textContent = "The form isn't connected yet. Please ask the organiser to finish the setup.";
-      statusMessage.className = "form-status error";
-      return;
-    }
+    const times = [...form.querySelectorAll('input[name="timeRanges"]:checked')].map(i => i.value);
+    const custom = form.customTime.value.trim();
+    if (custom) times.push(`Other: ${custom}`);
 
-    const selectedStatus = statusInputs.find(input => input.checked)?.value;
-    const timeRanges = [...form.querySelectorAll('input[name="timeRanges"]:checked')].map(input => input.value);
-    const customTime = form.customTime.value.trim();
-    if (customTime) timeRanges.push(`Other: ${customTime}`);
-
-    if (selectedStatus !== "Declined" && !dateInput.value) {
-      statusMessage.textContent = "Please choose a preferred date.";
-      statusMessage.className = "form-status error";
-      dateInput.focus();
-      return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.innerHTML = "Sending…";
-    statusMessage.textContent = "Sending your response…";
-    statusMessage.className = "form-status";
-
+    btn.disabled = true; btn.textContent = "Sending…"; say("Sending your response…");
     const payload = {
-      status: selectedStatus,
-      preferredDate: selectedStatus === "Declined" ? "" : dateInput.value,
-      timeRanges: selectedStatus === "Declined" ? [] : timeRanges,
+      status, email: mail,
+      preferredDate: attending ? dateInput.value : "",
+      timeRanges: attending ? times : [],
       message: form.message.value.trim(),
       submittedAt: new Date().toISOString(),
-      source: window.location.href
+      source: location.href
     };
-
     try {
-      // text/plain avoids a browser CORS preflight with Apps Script.
-      await fetch(scriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      statusMessage.textContent = "Thank you — your response has been sent.";
-      statusMessage.className = "form-status success";
-      form.reset();
-      updateTimingVisibility();
-    } catch (error) {
-      statusMessage.textContent = "We couldn't send that just now. Please try again.";
-      statusMessage.className = "form-status error";
+      // text/plain avoids a CORS preflight with Apps Script.
+      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      say(attending ? "Meal claimed! A confirmation email is on its way 💌" : "Thank you, your response has been sent.", "success");
+      form.reset(); sync();
+    } catch {
+      say("We couldn't send that just now. Please try again.", "error");
     } finally {
-      submitButton.disabled = false;
-      submitButton.innerHTML = 'Send my response <span>→</span>';
+      btn.disabled = false; btn.innerHTML = BTN;
     }
   });
 })();

@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7e9e5">
-  <title>Your Response</title>
+  <title>Claim your meal · 3967 Inc.</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="response-page">
   <main class="form-shell">
     <a class="back-link" href="index.html">← Back to invitation</a>
     <header class="form-heading">
-      <p class="eyebrow">02 / YOUR RESPONSE</p>
+      <p class="eyebrow">Claim your meal</p>
       <h1>Let's find<br><em>a time.</em></h1>
-      <p>Choose the response that feels right. If you're interested, select a date and as many time ranges as you'd like.</p>
+      <p>Confirm your voucher, leave your email, and pick a date and time that suit you. The answer is still entirely yours.</p>
     </header>
 
     <form id="inviteForm" class="invite-form">
@@ -25,6 +25,13 @@
           <label class="status-option"><input type="radio" name="status" value="Declined"><span><b>Not this time</b><small>Thanks for asking</small></span></label>
         </div>
       </fieldset>
+
+      <div class="field">
+        <label for="email">Your email</label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+        <p class="field-hint">For your confirmation only. Optional if you're declining.</p>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <div id="timingFields">
         <div class="field">
@@ -55,9 +62,9 @@
         <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="Anything you'd like me to know…"></textarea>
       </div>
 
-      <button class="primary-button submit-button" type="submit">Send my response <span>→</span></button>
+      <button class="primary-button submit-button" type="submit">Claim my meal <span>→</span></button>
       <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-      <p class="privacy-note">Your response is sent privately to the organiser for planning.</p>
+      <p class="privacy-note">Sent privately to the CEO of 3967 Inc. Your email is used only to confirm your meal.</p>
     </form>
   </main>
   <script src="config.js"></script>

@@ -4,50 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7e9e5">
-  <title>A Little Invitation</title>
+  <title>Unclaimed meal · 3967 Inc.</title>
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.primary-button.locked{opacity:1;cursor:pointer}</style></noscript>
 </head>
 <body class="invite-page">
-  <main class="invite-shell">
-    <nav class="topbar">
-      <span class="tiny-mark">♡</span>
-      <span>AN INVITATION</span>
-    </nav>
+  <div id="progress" aria-hidden="true"></div>
 
-    <section class="hero">
-      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-      <h1>I'd love to<br><em>spend some time</em><br>with you.</h1>
-      <p class="intro">So, here's a small invitation — no pressure, just a chance to make a lovely memory together.</p>
-      <a class="scroll-cue" href="#the-invite" aria-label="Scroll to the invitation">↓ <span>KEEP SCROLLING</span></a>
+  <div id="popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+    <div class="popup-card">
+      <button id="shyClose" class="shy-close" type="button" aria-label="Close (this button is shy)">✕</button>
+      <div class="closing-heart">🍜</div>
+      <h2 id="popupTitle">1 unclaimed meal</h2>
+      <p>The CEO of 3967 Inc. has been waiting. Patiently. Mostly.</p>
+      <button id="popupGo" class="primary-button" type="button">Show me</button>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <main class="invite-shell">
+    <nav class="topbar"><span class="tiny-mark">♡</span><span>Office of the CEO · 3967 Inc.</span></nav>
+
+    <section class="hero" data-step>
+      <p class="eyebrow">Notice of pending item</p>
+      <h1>You have an<br><em>unclaimed meal</em><br>on file.</h1>
+      <p class="intro">Our records show one meal, owed to you, still unclaimed. The CEO of 3967 Inc. would like to personally invite you to collect it.</p>
+      <span class="scroll-cue" aria-hidden="true">↓ <span>Scroll to continue</span></span>
     </section>
 
-    <section class="story-section" id="the-invite">
-      <div class="section-number">01 / THE IDEA</div>
-      <h2>Good food.<br>Good company.</h2>
-      <p>I'd like to invite you for a meal. We can pick a day and time that works comfortably for you, and keep things simple.</p>
-      <div class="photo-placeholder" role="img" aria-label="Decorative illustration of a dinner table">
-        <span class="plate">✿</span>
-        <span class="photo-caption">A little time, just for us</span>
+    <section class="story-section" data-step>
+      <h2>The paperwork.</h2>
+      <p>Everything is in order. We just need you to show up hungry.</p>
+      <div class="voucher">
+        <h3>Meal voucher no. 3967</h3>
+        <p><span>Issued by</span><b>CEO, 3967 Inc.</b></p>
+        <p><span>Redeemable for</span><b>1 meal + good company</b></p>
+        <p><span>Expires</span><b>Never (but it's getting lonely)</b></p>
+        <p><span>Status</span><b class="stamp">Unclaimed</b></p>
       </div>
     </section>
 
-    <section class="story-section note-section">
-      <div class="section-number">02 / NO PRESSURE</div>
-      <h2>Your answer<br>is completely yours.</h2>
-      <p>Whether it's yes, maybe, or not this time, that's okay. If you're interested, the next page lets you choose a date and a few time windows that suit you.</p>
-      <p class="small-note">You can select more than one time range on the same day, so there's room to find a time that works.</p>
+    <section class="story-section note-section" data-step>
+      <h2>Why you?</h2>
+      <p>A promise is a promise, and this one has been sitting in the books for far too long. The CEO takes pending items personally.</p>
+      <p class="small-note">Your answer is completely yours. Yes, maybe and not this time are all fine answers.</p>
     </section>
 
-    <section class="closing-section">
+    <section class="story-section" data-step>
+      <h2>Terms and conditions.</h2>
+      <p>1. Appetite required.<br>2. Valid for one guest and one CEO.<br>3. Date and time are yours to choose.<br>4. Declining is allowed, gently.</p>
+    </section>
+
+    <section class="closing-section" data-step>
       <div class="closing-heart">♡</div>
-      <p class="eyebrow">WHEN YOU'RE READY</p>
-      <h2>Shall we make<br>it happen?</h2>
-      <p>Tap below to leave your response and preferred timing.</p>
-      <a class="primary-button" href="redemption.html">Continue to your response <span>→</span></a>
+      <h2>Ready to<br>claim it?</h2>
+      <p>Scroll through everything above and the button unlocks.</p>
+      <a id="claimBtn" class="primary-button locked" href="redemption.html" aria-disabled="true"><span id="claimLabel">Keep reading to unlock</span></a>
       <p class="footer-note">Made with a little thoughtfulness.</p>
     </section>
   </main>
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="invite.js"></script>
 </body>
 </html>

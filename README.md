@@ -1,72 +1,42 @@
-# Instagram Invitation Website
+# 3967 Inc. — Unclaimed Meal Invitation
 
-A two-page invitation site designed for GitHub Pages, with Google Apps Script + Google Sheets as the response backend.
+A two-page invitation site for GitHub Pages, with Google Apps Script + Google Sheets as the response backend.
 
-## Included files
+## The flow
 
-- `index.html` — the long-form invitation landing page (the scroll-through first page).
-- `redemption.html` — the second page for acceptance status, date, multiple time ranges, and an optional note.
-- `style.css` — shared responsive styling.
-- `script.js` — form behavior and submission.
-- `config.js` — the Google Apps Script endpoint URL.
-- `Code.gs` — Google Apps Script backend; stores responses in Sheets and emails the organiser.
+1. **`index.html` — the unavoidable scroll.** An "unclaimed meal" notice from the CEO of 3967 Inc. Every section must sit mid-screen for about 0.7s before the **Claim my meal** button unlocks, so it can't be skipped by jumping to the bottom. A popup greets the visitor on arrival; its ✕ button runs away from the cursor (or finger) for 6 tries, then gives up. **Show me** always closes it.
+2. **`redemption.html` — the input form.** Status, email, date, time ranges and an optional note. Opening it directly redirects to page 1 until the scroll has been completed once (remembered in `localStorage`).
 
-## 1. Create the Google Sheet
+## Files
 
-1. Create a new Google Sheet in the Google account that will own the response data.
-2. Copy the spreadsheet ID from its URL. It is the part between `/d/` and `/edit`.
-3. Open **Extensions → Apps Script**.
-4. Replace the starter code with the contents of `Code.gs`.
-5. In `Code.gs`, replace `PASTE_YOUR_GOOGLE_SHEET_ID_HERE` with the spreadsheet ID.
-6. Save the project.
+- `index.html`, `invite.js` — page 1 and its scroll lock / shy-button logic.
+- `redemption.html`, `script.js` — page 2 and form submission.
+- `style.css` — shared styling.
+- `config.js` — the Apps Script endpoint URL.
+- `Code.gs` — backend: saves to Sheets, emails the organiser, and emails a confirmation to the invitee.
 
-The script creates a `Responses` tab and its header row automatically on the first submission.
+## Setup
 
-## 2. Deploy the backend
+1. **Sheet:** create a Google Sheet, then **Extensions → Apps Script** and paste in `Code.gs`. Set `SPREADSHEET_ID` to the ID between `/d/` and `/edit`.
+2. **Deploy:** **Deploy → New deployment → Web app**, Execute as **Me**, access **Anyone**. Authorize, then copy the `/exec` URL.
+3. **Connect:** paste the URL into `config.js`.
+4. **Publish:** upload all files to the repo root, then **Settings → Pages → Deploy from a branch → `main` / root**.
 
-1. In Apps Script, choose **Deploy → New deployment**.
-2. Select the gear icon / deployment type **Web app**.
-3. Set **Execute as** to **Me**.
-4. Set **Who has access** to **Anyone**.
-5. Deploy and authorize the requested Google Sheets and email permissions.
-6. Copy the Web app URL ending in `/exec`.
+**Updating from an older version:** after replacing `Code.gs`, use **Deploy → Manage deployments → Edit → New version → Deploy**. The `Responses` header row is upgraded automatically on the next submission (an `Email` column is added at the end; existing rows are untouched). The first send of an email may ask you to re-authorize.
 
-If you change the Apps Script code later, use **Deploy → Manage deployments → Edit → New version → Deploy** so the live endpoint receives the update.
+## Email behaviour
 
-## 3. Connect the website
+- **Organiser:** every submission emails `NOTIFICATION_EMAIL`.
+- **Invitee:** `Accepted` and `Maybe` responses get a confirmation email (replies go to the organiser). Turn it off with `SEND_CONFIRMATION_TO_INVITEE: false`. `Declined` never sends one, and email is optional for it.
+- No timed reminders are sent; that would need a separate Apps Script trigger.
 
-1. Open `config.js`.
-2. Replace `PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` with the `/exec` URL.
-3. Save the file.
+## Testing
 
-The notification email is already configured as `azuredreamsky999@gmail.com` in `Code.gs`.
+Clear the lock with `localStorage.removeItem("3967_unlocked")` and the popup with `sessionStorage.removeItem("3967_popup")` in the browser console, then reload.
 
-## 4. Publish on GitHub Pages
+## Notes
 
-1. Create a GitHub repository named `67-inc-meal-invitation` (or another name you prefer).
-2. Upload all six project files to the repository root.
-3. Open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then save.
-6. Wait for GitHub Pages to publish. Your landing page is `index.html`; the second page is `redemption.html`.
-
-## 5. Test before sharing
-
-1. Open the published site.
-2. Scroll through the first page and tap **Continue to your response**.
-3. Submit a test response with `Accepted`, `Maybe`, and `Declined` in separate tests.
-4. Confirm rows appear in the `Responses` tab.
-5. Confirm the organiser receives an email at `azuredreamsky999@gmail.com`.
-
-## Notification behavior
-
-- Every successful form submission triggers an email to `azuredreamsky999@gmail.com`.
-- If the person submits again later, the new submission is also recorded and another email is sent. This acts as an update/reminder notification.
-- This version does **not** send a timed reminder if nobody responds. A scheduled reminder would need a separate trigger and a defined reminder date/time.
-
-## Important notes
-
-- The Apps Script web app must be deployed with access set to **Anyone** for a public GitHub Pages site to submit responses.
-- Do not publish the Google Sheet itself. Keep its sharing restricted to the organiser.
-- `fetch(..., mode: "no-cors")` is used because Apps Script web apps do not provide the usual browser CORS flow. The browser cannot inspect the response body, so the page displays a submission confirmation when the request is sent. Verify the first test in the Sheet and inbox.
-- The form currently does not collect the invitee's name or email address. Add those fields only if you want to identify who submitted a response.
+- The web app must be deployed with access **Anyone** for the public site to submit. Keep the Sheet itself private.
+- `fetch(..., mode: "no-cors")` is used, so the page cannot read the backend's reply. Verify your first test in the Sheet and inbox.
+- Text starting with `=`, `+`, `-` or `@` is escaped before it is written to the Sheet, so a response can't inject a formula.
+- Everything in this repo is public, including the notification address in `Code.gs`.
