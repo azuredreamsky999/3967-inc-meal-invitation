@@ -9,7 +9,7 @@
  */
 
 const CONFIG = {
-  SPREADSHEET_ID: "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+  SPREADSHEET_ID: "1GqgyYiHu3z2V9jHtip3_yNa1OaoyjOHEeMjJijQt21M",
   SHEET_NAME: "Responses",
   NOTIFICATION_EMAIL: "azuredreamsky999@gmail.com",
   SEND_EMAIL_ON_EVERY_SUBMISSION: true
