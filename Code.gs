@@ -108,3 +108,18 @@ function jsonResponse_(object) {
     .createTextOutput(JSON.stringify(object))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+function testSpreadsheet() {
+  const sheet = getResponseSheet_();
+
+  sheet.appendRow([
+    new Date(),
+    "Accepted",
+    "2026-12-05",
+    "12:00 PM – 2:00 PM",
+    "Test submission",
+    "Apps Script manual test"
+  ]);
+
+  Logger.log("Test row inserted successfully.");
+}
