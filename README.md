@@ -7,6 +7,10 @@ A two-page invitation site for GitHub Pages, with Google Apps Script + Google Sh
 1. **`index.html` — the unavoidable scroll.** An "unclaimed meal" notice from the CEO of 3967 Inc. Every section must sit mid-screen for about 0.7s before the **Claim my meal** button unlocks, so it can't be skipped by jumping to the bottom. A popup greets the visitor on arrival; its ✕ button runs away from the cursor (or finger) for 6 tries, then gives up. **Show me** always closes it.
 2. **`redemption.html` — the input form.** Status, email, date, time ranges and an optional note. Opening it directly redirects to page 1 until the scroll has been completed once (remembered in `localStorage`).
 
+## Theme
+
+The UI is a Project SEKAI fan theme: Akito (orange), Ena (tan) and Mizuki (lilac) deliver the notice as chat bubbles, taunt from the shy ✕ button, and tint the Yes / Maybe / No options. Colours are CSS variables at the bottom of `style.css` (`--akito`, `--ena`, `--mizuki`) and are approximations, so adjust to taste. No official art is used; Project SEKAI is © SEGA / Colorful Palette / Crypton, and this page is unofficial.
+
 ## Files
 
 - `index.html`, `invite.js` — page 1 and its scroll lock / shy-button logic.

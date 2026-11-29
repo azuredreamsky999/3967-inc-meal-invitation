@@ -56,7 +56,7 @@
     try {
       // text/plain avoids a CORS preflight with Apps Script.
       await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-      say(attending ? "Meal claimed! A confirmation email is on its way 💌" : "Thank you, your response has been sent.", "success");
+      say(attending ? "Meal claimed! Akito, Ena and Mizuki are already hungry. A confirmation email is on its way 💌" : "Thank you, your response has been sent.", "success");
       form.reset(); sync();
     } catch {
       say("We couldn't send that just now. Please try again.", "error");

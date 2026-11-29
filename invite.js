@@ -28,7 +28,8 @@
   /* ---- Popup with a shy close button that runs from the cursor ---- */
   const pop = $("popup"), shy = $("shyClose"), toast = $("toast");
   const MAX = 6, NEAR = 90;
-  const taunts = ["Nope 😏", "Too slow!", "Not so fast 🏃", "Almost! 🤏", "Can't close a free meal 🍜"];
+  const taunts = [["Akito", "Tch. Too slow."], ["Mizuki", "Ehehe~ try again ♪"], ["Ena", "W-wait, don't chase it!"], ["Akito", "Give up already."], ["Mizuki", "Can't close a free meal~"]];
+  const say = ([who, text]) => { toast.innerHTML = `<b class="${who.toLowerCase()}-t">${who}:</b> ${text}`; };  // constants only
   let dodges = 0, last = 0;
 
   const open = () => { pop.hidden = false; document.body.classList.add("noscroll"); $("popupGo").focus(); };
@@ -51,7 +52,7 @@
     } while (Math.hypot(x + r.width / 2 - px, y + r.height / 2 - py) < 180 && ++n < 20);
     shy.style.left = x + "px"; shy.style.top = y + "px";
     dodges++;
-    toast.textContent = dodges >= MAX ? "Okay, you win. It's catchable now 😮‍💨" : taunts[(dodges - 1) % taunts.length];
+    say(dodges >= MAX ? ["Ena", "Okay okay, you win. It's catchable now."] : taunts[(dodges - 1) % taunts.length]);
   }
 
   const nearShy = e => {

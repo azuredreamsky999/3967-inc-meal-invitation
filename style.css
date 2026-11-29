@@ -124,3 +124,37 @@ input[type="email"] { width: 100%; border: 1px solid var(--line); border-radius:
 .field .field-hint { margin: 8px 0 0; }
 .hp { position: absolute; left: -9999px; }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* ===== Project SEKAI theme: Akito, Ena, Mizuki (approximate colours, edit freely) ===== */
+:root {
+  --akito: #ff7722; --ena: #ccaa87; --mizuki: #dda0dd;
+  --ink: #2a2438; --muted: #6f6680; --rose: #c46fb4; --rose-dark: #8c3f84;
+  --paper: #fffdfb; --blush: #f4edf6; --line: #e6d9e8;
+  --trio: linear-gradient(90deg, var(--akito) 0 33.4%, var(--ena) 33.4% 66.7%, var(--mizuki) 66.7%);
+}
+h1, h2, .popup-card h2 { font-family: "M PLUS Rounded 1c", "DM Sans", sans-serif; font-weight: 800; letter-spacing: -.02em; }
+h1 em, h2 em { font-style: normal; background: linear-gradient(transparent 62%, #dda0dd88 62%); color: var(--ink); }
+.topbar { border-bottom: 4px solid transparent; border-image: var(--trio) 1; }
+.hero { background: radial-gradient(circle at 88% 12%, #dda0dd66 0, transparent 32%), radial-gradient(circle at 6% 92%, #ff772230 0, transparent 30%), var(--paper); }
+.note-section, .time-fieldset { background: #f7f0f8; }
+#progress { background: var(--trio); background-size: 100vw 100%; }
+.primary-button { background: var(--ink); border-bottom: 4px solid transparent; border-image: var(--trio) 1; }
+.primary-button:hover { background: #443b5c; }
+.voucher { background: var(--trio) top / 100% 6px no-repeat, #fff; border-color: var(--mizuki); }
+.voucher:before, .voucher:after { border-color: var(--mizuki); }
+.voucher .stamp { border-color: var(--akito); color: #c9560f; }
+
+.chat { display: grid; gap: 12px; max-width: 440px; margin: 28px 0 0; }
+.say { --c: var(--akito); --cd: #c9560f; display: flex; gap: 10px; align-items: flex-start; }
+.say.ena { --c: var(--ena); --cd: #8f6b45; }
+.say.mizuki { --c: var(--mizuki); --cd: #a4559f; }
+.say .av { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--c); color: var(--ink); font: 800 14px "M PLUS Rounded 1c", sans-serif; }
+.say .bub { padding: 9px 14px; background: #fff; border: 2px solid var(--c); border-radius: 4px 18px 18px 18px; color: var(--ink); font-size: 13px; line-height: 1.6; }
+.say .bub b { display: block; margin-bottom: 1px; color: var(--cd); font-size: 11px; }
+.akito-t { color: #c9560f; } .ena-t { color: #8f6b45; } .mizuki-t { color: #a4559f; }
+
+.status-option:nth-child(1) input:checked + span { border-color: var(--mizuki); background: #dda0dd26; box-shadow: inset 0 0 0 1px var(--mizuki); }
+.status-option:nth-child(2) input:checked + span { border-color: var(--ena); background: #ccaa8726; box-shadow: inset 0 0 0 1px var(--ena); }
+.status-option:nth-child(3) input:checked + span { border-color: var(--akito); background: #ff772218; box-shadow: inset 0 0 0 1px var(--akito); }
+.time-options input:checked + span { border-color: var(--rose); background: #dda0dd30; color: var(--rose-dark); }
+.back-link:hover { color: var(--rose-dark); }
