@@ -15,6 +15,10 @@ The UI is a Project SEKAI fan theme: Akito (orange), Ena (tan) and Mizuki (lilac
 
 Chibi slots appear on both pages (chat avatars, hero and closing line-ups, the popup, the answer cards). Add your own art as `assets/akito.png`, `assets/ena.png` and `assets/mizuki.png` and it shows up automatically; until then each slot shows a coloured badge with an icon. See `assets/README.md` for tips and the rights note.
 
+## Background music
+
+A floating **Music** pill plays a built-in, original synthesized J-pop style loop (no audio files needed). It starts when the visitor taps **Show me** on page 1, can be toggled any time, and continues on page 2. To use your own tracks, list them in `MUSIC_FILES` in `config.js` (files in `assets/music/`). Only use audio you have the rights to: publishing a song on a public site distributes it, so commercial Project SEKAI tracks are not safe to host here.
+
 ## Files
 
 - `index.html`, `invite.js` — page 1 and its scroll lock / shy-button logic.
