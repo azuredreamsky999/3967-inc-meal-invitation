@@ -42,6 +42,8 @@ function doPost(e) {
       email: email
     };
 
+    if (r.status !== "Declined" && !r.times) throw new Error("At least one time range is required.");
+
     getResponseSheet_().appendRow([r.timestamp, r.status, r.date, r.times, r.message, r.source, r.email].map(sheetSafe_));
 
     // The row is saved first; a mail failure must never lose a response.

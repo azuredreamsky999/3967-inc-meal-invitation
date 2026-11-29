@@ -39,6 +39,10 @@
     const times = [...form.querySelectorAll('input[name="timeRanges"]:checked')].map(i => i.value);
     const custom = form.customTime.value.trim();
     if (custom) times.push(`Other: ${custom}`);
+    if (attending && !times.length) {
+      form.querySelector('input[name="timeRanges"]').focus();
+      return say("Please pick at least one time range, or suggest your own.", "error");
+    }
 
     btn.disabled = true; btn.textContent = "Sending…"; say("Sending your response…");
     const payload = {
