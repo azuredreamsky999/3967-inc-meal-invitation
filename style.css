@@ -189,3 +189,23 @@ input::placeholder, textarea::placeholder { color: #a79fb2; }
 /* ===== "Not this time" runs away ===== */
 .status-option.running { position: relative; z-index: 30; pointer-events: none; transition: transform .28s cubic-bezier(.2, .8, .3, 1); }
 .no-msg { min-height: 18px; margin: 12px 0 0; font-size: 12px; }
+
+/* ===== Character chibi slots (art from assets/, or a coloured icon badge) ===== */
+.chibi { --s: 40px; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c, var(--mizuki)); overflow: hidden; font-size: calc(var(--s) * .5); font-style: normal; line-height: 1; }
+.chibi[data-char="akito"] { --c: var(--akito); } .chibi[data-char="ena"] { --c: var(--ena); } .chibi[data-char="mizuki"] { --c: var(--mizuki); }
+.chibi img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.chibi.has-art { background: #fff; box-shadow: 0 0 0 2px var(--c); }
+.say .av { --s: 44px; width: var(--s); height: var(--s); font-size: calc(var(--s) * .5); }
+
+.chibi.big { --s: 84px; box-shadow: 0 0 0 4px #fff, 0 6px 16px #2a24381f; }
+.chibi.big.has-art { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.chibi.big.has-art img { object-fit: contain; object-position: center; filter: drop-shadow(0 4px 8px #2a243844); }
+.lineup { display: flex; margin: 22px 0 0; padding-left: 14px; }
+.lineup .chibi { margin-left: -14px; }
+.lineup.center { justify-content: center; margin: 0 0 12px; }
+.lineup.small { margin: 18px 0 0; } .lineup.small .chibi { --s: 60px; }
+
+.popup-card { padding-top: 62px; }
+.chibi.popup-mizuki { --s: 88px; position: absolute; top: -46px; left: 50%; transform: translateX(-50%); }
+.status-option span { position: relative; padding-right: 54px; }
+.status-option i.chibi { position: absolute; top: 10px; right: 10px; --s: 34px; }

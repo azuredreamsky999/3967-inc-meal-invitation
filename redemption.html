@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4edf6">
   <title>Claim your meal · 3967 Inc.</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="response-page">
   <main class="form-shell">
@@ -15,15 +15,16 @@
       <p class="eyebrow">Claim your meal</p>
       <h1>Let's find<br><em>a time.</em></h1>
       <p>Confirm your voucher, leave your email, and pick a date and time that suit you. The answer is still entirely yours.</p>
+      <div class="lineup small" aria-hidden="true"><span class="chibi big" data-char="akito"></span><span class="chibi big" data-char="ena"></span><span class="chibi big" data-char="mizuki"></span></div>
     </header>
 
     <form id="inviteForm" class="invite-form">
       <fieldset>
         <legend>What's your answer?</legend>
         <div class="status-options">
-          <label class="status-option"><input type="radio" name="status" value="Accepted" required><span><b>Yes!</b><small>Mizuki: yay, see you there ♪</small></span></label>
-          <label class="status-option"><input type="radio" name="status" value="Maybe"><span><b>Maybe</b><small>Ena: take your time!</small></span></label>
-          <label class="status-option"><input type="radio" name="status" value="Declined"><span><b>Not this time</b><small>Akito: ...got it. Thanks.</small></span></label>
+          <label class="status-option"><input type="radio" name="status" value="Accepted" required><span><i class="chibi" data-char="mizuki" aria-hidden="true"></i><b>Yes!</b><small>Mizuki: yay, see you there ♪</small></span></label>
+          <label class="status-option"><input type="radio" name="status" value="Maybe"><span><i class="chibi" data-char="ena" aria-hidden="true"></i><b>Maybe</b><small>Ena: take your time!</small></span></label>
+          <label class="status-option"><input type="radio" name="status" value="Declined"><span><i class="chibi" data-char="akito" aria-hidden="true"></i><b>Not this time</b><small>Akito: ...got it. Thanks.</small></span></label>
         </div>
         <p id="noMsg" class="field-hint no-msg" role="status" aria-live="polite"></p>
       </fieldset>
@@ -70,6 +71,7 @@
     </form>
   </main>
   <script src="config.js"></script>
-  <script src="script.js?v=4"></script>
+  <script src="chars.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

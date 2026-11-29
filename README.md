@@ -11,6 +11,10 @@ A two-page invitation site for GitHub Pages, with Google Apps Script + Google Sh
 
 The UI is a Project SEKAI fan theme: Akito (orange), Ena (tan) and Mizuki (lilac) deliver the notice as chat bubbles, taunt from the shy ✕ button, and tint the Yes / Maybe / No options. Colours are CSS variables at the bottom of `style.css` (`--akito`, `--ena`, `--mizuki`) and are approximations, so adjust to taste. No official art is used; Project SEKAI is © SEGA / Colorful Palette / Crypton, and this page is unofficial.
 
+## Character art
+
+Chibi slots appear on both pages (chat avatars, hero and closing line-ups, the popup, the answer cards). Add your own art as `assets/akito.png`, `assets/ena.png` and `assets/mizuki.png` and it shows up automatically; until then each slot shows a coloured badge with an icon. See `assets/README.md` for tips and the rights note.
+
 ## Files
 
 - `index.html`, `invite.js` — page 1 and its scroll lock / shy-button logic.

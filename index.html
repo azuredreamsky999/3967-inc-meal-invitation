@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4edf6">
   <title>Unclaimed meal · 3967 Inc.</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <noscript><style>.primary-button.locked{opacity:1;cursor:pointer}</style></noscript>
 </head>
 <body class="invite-page">
@@ -15,7 +15,7 @@
   <div id="popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
     <div class="popup-card">
       <button id="shyClose" class="shy-close" type="button" aria-label="Close (this button is shy)">✕</button>
-      <div class="closing-heart">🍜</div>
+      <span class="chibi big popup-mizuki" data-char="mizuki" aria-hidden="true"></span>
       <h2 id="popupTitle">1 unclaimed meal</h2>
       <p><b class="mizuki-t">Mizuki:</b> Ehehe~ the CEO of 3967 Inc. has been waiting. Patiently. Mostly ♪</p>
       <button id="popupGo" class="primary-button" type="button">Show me</button>
@@ -30,10 +30,11 @@
       <p class="eyebrow">Notice of pending item</p>
       <h1>You have an<br><em>unclaimed meal</em><br>on file.</h1>
       <p class="intro">Akito, Ena and Mizuki were sent to deliver the news. The CEO of 3967 Inc. would like to personally invite you to collect it.</p>
+      <div class="lineup" aria-hidden="true"><span class="chibi big" data-char="akito"></span><span class="chibi big" data-char="ena"></span><span class="chibi big" data-char="mizuki"></span></div>
       <div class="chat">
-        <div class="say akito"><span class="av">A</span><div class="bub"><b>Akito</b>Tch. Why are we the delivery crew?</div></div>
-        <div class="say ena"><span class="av">E</span><div class="bub"><b>Ena</b>Because we're nice! Be nice, Akito!!</div></div>
-        <div class="say mizuki"><span class="av">M</span><div class="bub"><b>Mizuki</b>Ehehe~ it's for a good cause ♪</div></div>
+        <div class="say akito"><span class="av chibi" data-char="akito" aria-hidden="true"></span><div class="bub"><b>Akito</b>Tch. Why are we the delivery crew?</div></div>
+        <div class="say ena"><span class="av chibi" data-char="ena" aria-hidden="true"></span><div class="bub"><b>Ena</b>Because we're nice! Be nice, Akito!!</div></div>
+        <div class="say mizuki"><span class="av chibi" data-char="mizuki" aria-hidden="true"></span><div class="bub"><b>Mizuki</b>Ehehe~ it's for a good cause ♪</div></div>
       </div>
       <span class="scroll-cue" aria-hidden="true">↓ <span>Scroll to continue</span></span>
     </section>
@@ -49,7 +50,7 @@
         <p><span>Status</span><b class="stamp">Unclaimed</b></p>
       </div>
       <div class="chat">
-        <div class="say ena"><span class="av">E</span><div class="bub"><b>Ena</b>It's all stamped and signed. I double-checked!</div></div>
+        <div class="say ena"><span class="av chibi" data-char="ena" aria-hidden="true"></span><div class="bub"><b>Ena</b>It's all stamped and signed. I double-checked!</div></div>
       </div>
     </section>
 
@@ -57,10 +58,10 @@
       <h2>Why you?</h2>
       <p>A promise is a promise, and this one has been sitting in the books for far too long.</p>
       <div class="chat">
-        <div class="say akito"><span class="av">A</span><div class="bub"><b>Akito</b>It's been sitting there too long. Just come eat.</div></div>
-        <div class="say mizuki"><span class="av">M</span><div class="bub"><b>Mizuki</b>Translation: the CEO would really like your company ♪</div></div>
-        <div class="say akito"><span class="av">A</span><div class="bub"><b>Akito</b>...That's not what I said.</div></div>
-        <div class="say ena"><span class="av">E</span><div class="bub"><b>Ena</b>It's exactly what you meant!</div></div>
+        <div class="say akito"><span class="av chibi" data-char="akito" aria-hidden="true"></span><div class="bub"><b>Akito</b>It's been sitting there too long. Just come eat.</div></div>
+        <div class="say mizuki"><span class="av chibi" data-char="mizuki" aria-hidden="true"></span><div class="bub"><b>Mizuki</b>Translation: the CEO would really like your company ♪</div></div>
+        <div class="say akito"><span class="av chibi" data-char="akito" aria-hidden="true"></span><div class="bub"><b>Akito</b>...That's not what I said.</div></div>
+        <div class="say ena"><span class="av chibi" data-char="ena" aria-hidden="true"></span><div class="bub"><b>Ena</b>It's exactly what you meant!</div></div>
       </div>
       <p class="small-note">Your answer is completely yours. Yes, maybe and not this time are all fine answers.</p>
     </section>
@@ -69,18 +70,19 @@
       <h2>Terms and conditions.</h2>
       <p>1. Appetite required.<br>2. Valid for one guest and one CEO.<br>3. Date and time are yours to choose.<br>4. Declining is allowed, gently.</p>
       <div class="chat">
-        <div class="say akito"><span class="av">A</span><div class="bub"><b>Akito</b>No hard feelings if it's a no. Really.</div></div>
+        <div class="say akito"><span class="av chibi" data-char="akito" aria-hidden="true"></span><div class="bub"><b>Akito</b>No hard feelings if it's a no. Really.</div></div>
       </div>
     </section>
 
     <section class="closing-section">
-      <div class="closing-heart">♪</div>
+      <div class="lineup center" aria-hidden="true"><span class="chibi big" data-char="akito"></span><span class="chibi big" data-char="ena"></span><span class="chibi big" data-char="mizuki"></span></div>
       <h2>Ready to<br>claim it?</h2>
       <p>Keep scrolling and the button unlocks.</p>
       <a id="claimBtn" class="primary-button locked" href="redemption.html" aria-disabled="true"><span id="claimLabel">Keep scrolling to unlock</span></a>
       <p class="footer-note">Made with a little thoughtfulness.<br>Unofficial fan-made page. Project SEKAI is © SEGA / Colorful Palette / Crypton.</p>
     </section>
   </main>
-  <script src="invite.js?v=4"></script>
+  <script src="chars.js?v=5"></script>
+  <script src="invite.js?v=5"></script>
 </body>
 </html>
